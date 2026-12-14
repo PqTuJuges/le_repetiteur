@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!--
+  Le Répétiteur · maquette (chat.html)
+  Ambiance : studieux, exigeant, bienveillant.
+  Palette :
+    ardoise  #22302C  texte, menu latéral       (sur papier 13,0:1 ; texte blanc 13,8:1)
+    bordeaux #8A1C2B  boutons principaux        (texte blanc 9,2:1)
+    papier   #FBF8F1  fond des pages            (texte ardoise 13,0:1)
+    ocre     #E3B23C  badges, étiquettes        (texte ardoise 7,0:1)
+    sapin    #2E6B47  actions de l'assistant    (texte blanc 6,3:1 ; sur papier 6,0:1)
+  Police : Literata (Google Fonts)
+-->
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le Répétiteur · Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Literata", Georgia, serif;
+      --color-ardoise: #22302C;
+      --color-bordeaux: #8A1C2B;
+      --color-papier: #FBF8F1;
+      --color-ocre: #E3B23C;
+      --color-sapin: #2E6B47;
+    }
+  </style>
+</head>
+<body class="bg-papier text-ardoise font-sans">
+<div class="min-h-screen md:flex">
+  <!-- Barre du haut, téléphone uniquement -->
+  <div class="md:hidden flex items-center justify-between bg-ardoise text-white px-4 py-3">
+    <button id="ouvrir-menu" class="p-2 rounded-lg hover:bg-white/10" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">☰</button>
+    <span class="font-bold">Le Répétiteur</span>
+    <span class="w-8"></span>
+  </div>
+  <!-- Menu (le même sur chaque écran) -->
+  <aside id="menu" class="hidden md:flex md:flex-col w-full md:w-64 md:min-h-screen bg-ardoise text-white p-4 gap-1 shrink-0">
+    <a href="accueil.html" class="hidden md:flex items-center gap-2 font-bold text-xl px-2 py-3"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true">
+  <rect x="2" y="6" width="52" height="52" rx="8" fill="#22302C" stroke="#FBF8F1" stroke-width="3"/>
+  <text x="28" y="45" text-anchor="middle" font-family="Literata, Georgia, serif" font-weight="700" font-size="34" fill="#FBF8F1">R</text>
+  <path d="M40 50 L48 58 L62 36" fill="none" stroke="#8A1C2B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg> Le Répétiteur</a>
+    <a href="chat.html" class="px-3 py-2 rounded-lg bg-white/15 font-semibold" aria-current="page">💬 Assistant</a>
+    <a href="donnees.html" class="px-3 py-2 rounded-lg hover:bg-white/10">📅 Mes séances</a>
+    <a href="matieres.html" class="px-3 py-2 rounded-lg hover:bg-white/10">📚 Mes matières</a>
+    <p class="mt-5 px-3 text-xs uppercase tracking-wider text-white/70">Conversations récentes</p>
+    <a href="chat.html" class="px-3 py-2 rounded-lg hover:bg-white/10">Réseaux · chapitre 3</a>
+    <a href="#" class="px-3 py-2 rounded-lg hover:bg-white/10">Planning du blocus</a>
+    <a href="#" class="px-3 py-2 rounded-lg hover:bg-white/10">Compta · exercices TVA</a>
+    <a href="chat.html" class="mt-2 px-3 py-2 rounded-lg border border-white/40 text-center font-semibold hover:bg-white/10">+ Nouvelle conversation</a>
+    <div class="md:mt-auto mt-4 px-3 py-2 text-sm border-t border-white/20">Lucas · <a href="#" class="underline">Mes instructions</a> · <a href="#" class="underline">Se déconnecter</a></div>
+  </aside>
+
+  <!-- Chat -->
+  <main class="flex-1 flex flex-col min-h-screen md:min-h-0">
+    <header class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-ardoise/10 bg-white">
+      <h1 class="font-bold text-lg">Réseaux · chapitre 3</h1>
+      <div class="flex items-center gap-3 text-sm">
+        <label for="modele" class="font-semibold">Modèle</label>
+        <select id="modele" class="border border-ardoise/30 rounded-lg px-2 py-1 bg-white">
+          <option selected>DeepSeek V4.1 Flash · le moins cher</option>
+          <option>GPT-6 Luna</option>
+          <option>Gemini 4 Hydrogen · le plus fort</option>
+        </select>
+        <span class="hidden sm:inline">Conversation : <strong>0,0012 $</strong></span>
+      </div>
+    </header>
+    <section class="flex-1 px-4 sm:px-6 py-6 space-y-5 max-w-3xl w-full mx-auto" aria-live="polite">
+      <div class="flex justify-end">
+        <div class="bg-ardoise text-white rounded-2xl rounded-br-sm p-3 max-w-sm">
+          <figure class="bg-white rounded-lg p-2 mb-2 w-48">
+            <svg viewBox="0 0 160 120" class="w-full rounded" role="img" aria-label="Photo de notes manuscrites sur le chapitre 3">
+              <rect width="160" height="120" fill="#EDE6D3"/>
+              <g transform="rotate(-4 80 60)"><rect x="18" y="10" width="124" height="100" fill="#fff" stroke="#c9c2b0"/>
+              <g stroke="#9DB7D5" stroke-width="0.8"><line x1="18" y1="28" x2="142" y2="28"/><line x1="18" y1="42" x2="142" y2="42"/><line x1="18" y1="56" x2="142" y2="56"/><line x1="18" y1="70" x2="142" y2="70"/><line x1="18" y1="84" x2="142" y2="84"/><line x1="18" y1="98" x2="142" y2="98"/></g>
+              <g font-family="cursive" fill="#1D3A8A" font-size="9"><text x="26" y="25" font-weight="700">Ch. 3 · Adressage IP</text><text x="26" y="39">IPv4 = 32 bits</text><text x="26" y="53">/24 → 254 hôtes</text><text x="26" y="67">masque 255.255.255.0</text><text x="26" y="81">réseau / broadcast</text></g>
+              <path d="M110 74 q8 -10 16 0" stroke="#B42318" fill="none" stroke-width="1.5"/></g>
+            </svg>
+            <figcaption class="text-xs text-ardoise mt-1">📷 notes-reseaux-ch3.jpg · 1,8 Mo</figcaption>
+          </figure>
+          J'ai revu le chapitre 3 de réseaux ce matin, 2 h. Qu'est-ce qui reste avant vendredi ?
+        </div>
+      </div>
+      <div class="space-y-2">
+        <details class="bg-white border border-ardoise/15 rounded-xl px-4 py-2 text-sm">
+          <summary class="cursor-pointer font-semibold">💭 Réflexion · 5 s</summary>
+          <p class="mt-2 leading-relaxed">La photo montre des notes sur le chapitre 3 (adressage IP). Je dois noter une séance faite de 2 h sur ce chapitre, puis lire la matière Réseaux pour connaître la date de l'examen et les chapitres pas encore revus.</p>
+        </details>
+        <ol class="space-y-1 text-sm" aria-label="Actions de l'assistant, dans l'ordre">
+          <li class="flex flex-wrap items-center gap-2"><span class="w-5 h-5 grid place-items-center rounded-full bg-sapin text-white text-xs">1</span><span class="font-semibold bg-sapin/10 text-sapin border border-sapin/30 rounded-full px-3 py-0.5">lecture de la photo</span> chapitre 3 · adressage IP ✓</li>
+          <li class="flex flex-wrap items-center gap-2"><span class="w-5 h-5 grid place-items-center rounded-full bg-sapin text-white text-xs">2</span><span class="font-semibold bg-sapin/10 text-sapin border border-sapin/30 rounded-full px-3 py-0.5">tool · ajouter une séance</span> Réseaux · chapitre 3 · 2 h · faite ✓</li>
+          <li class="flex flex-wrap items-center gap-2"><span class="w-5 h-5 grid place-items-center rounded-full bg-sapin text-white text-xs">3</span><span class="font-semibold bg-sapin/10 text-sapin border border-sapin/30 rounded-full px-3 py-0.5">tool · lire les matières</span> Réseaux · examen le 18/12 · 3 chapitres sur 5 ✓</li>
+        </ol>
+        <div class="bg-white border border-ardoise/10 rounded-2xl rounded-bl-sm px-4 py-3 max-w-xl leading-relaxed">
+          <p>Consigné : <strong>2 h sur le chapitre 3</strong>. C'est bien, mais ce n'est pas fini.</p>
+          <ul class="list-disc pl-5 mt-2">
+            <li>Examen de réseaux : <strong>vendredi 18 décembre à 9 h</strong>.</li>
+            <li>Chapitres revus : 1, 2 et 3 sur 5.</li>
+            <li>Il reste : <strong>chapitre 4</strong> (routage) et <strong>chapitre 5</strong> (VLAN).</li>
+          </ul>
+          <p class="mt-2">Un chapitre mercredi, un chapitre jeudi, et jeudi soir on relit, on ne découvre pas. Voulez-vous que je vous inscrive ces deux séances ?</p>
+          </div>
+        <p class="text-xs pl-2">DeepSeek V4.1 Flash · <strong>0,0004 $</strong></p>
+      </div>
+    </section>
+    <form class="border-t border-ardoise/10 bg-white px-4 sm:px-6 py-3">
+      <div class="max-w-3xl mx-auto flex items-end gap-2">
+        <label class="p-2 rounded-lg border border-ardoise/30 cursor-pointer hover:bg-ardoise/5" title="Joindre une image ou un PDF (5 Mo maximum)">
+          📎<span class="sr-only">Joindre une image ou un PDF</span>
+          <input type="file" accept="image/*,application/pdf" class="sr-only">
+        </label>
+        <label for="message" class="sr-only">Votre message</label>
+        <textarea id="message" rows="1" placeholder="Écrivez au Répétiteur… (ex. : j'ai fait 1 h de compta)" class="flex-1 resize-none border border-ardoise/30 rounded-xl px-3 py-2 focus:outline-2 focus:outline-bordeaux"></textarea>
+        <button class="px-4 py-2 rounded-xl bg-bordeaux text-white font-bold hover:bg-bordeaux/90">Envoyer</button>
+      </div>
+      <p class="max-w-3xl mx-auto mt-1 text-xs text-ardoise/75">Image ou PDF, 5 Mo maximum. Entrée pour envoyer.</p>
+    </form>
+  </main>
+</div>
+<script>
+  const bouton = document.getElementById('ouvrir-menu');
+  const menu = document.getElementById('menu');
+  bouton.addEventListener('click', () => {
+    const ouvert = menu.classList.toggle('hidden') === false;
+    menu.classList.toggle('flex', ouvert);
+    menu.classList.toggle('flex-col', ouvert);
+    bouton.setAttribute('aria-expanded', ouvert);
+  });
+</script>
+</body>
+</html>
